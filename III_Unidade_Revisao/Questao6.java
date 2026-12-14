@@ -28,13 +28,19 @@ public class Questao6 {
 
         if (usuario.validarCadastro()) {
             usuario.apresentarDados();
+
+            String novoEmail = IO.readln("Digite um novo e-mail ou deixe vazio: ");
+            if (!novoEmail.trim().isEmpty()) {
+                usuario.atualizarEmail(novoEmail);
+                usuario.apresentarDados();
+            }
         }
     }
 }
 
 class CadastroUsuario {
     private final String nome;
-    private final String email;
+    private String email;
     private final int idade;
 
     public CadastroUsuario(String nome, String email, int idade) {
@@ -56,10 +62,24 @@ class CadastroUsuario {
     }
 
     private boolean validarEmail() {
-        if (email == null || !email.contains("@") || email.trim().isEmpty()) {
+        return validarEmail(email);
+    }
+
+    private boolean validarEmail(String emailInformado) {
+        if (emailInformado == null || !emailInformado.contains("@")
+                || emailInformado.trim().isEmpty()) {
             IO.print("E-mail invalido.");
             return false;
         }
+        return true;
+    }
+
+    public boolean atualizarEmail(String novoEmail) {
+        if (!validarEmail(novoEmail)) {
+            return false;
+        }
+        email = novoEmail;
+        IO.print("\nE-mail atualizado com sucesso.");
         return true;
     }
 

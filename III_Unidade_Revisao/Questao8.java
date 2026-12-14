@@ -19,10 +19,12 @@ public class Questao8 {
     public static void main(String[] args) {
         Funcionario horista = new FuncionarioHorista("Ana", 160, 25.0);
         Funcionario assalariado = new FuncionarioAssalariado("Carlos", 4000.0);
+        Funcionario comissionado = new FuncionarioComissionado("Joao", 10000.0, 0.05);
         ResumoPagamento resumo = new ResumoPagamento();
 
         resumo.emitir(horista);
         resumo.emitir(assalariado);
+        resumo.emitir(comissionado);
     }
 }
 
@@ -67,6 +69,23 @@ class FuncionarioAssalariado extends Funcionario {
     @Override
     public double calcularRemuneracao() {
         return salarioMensal;
+    }
+}
+
+class FuncionarioComissionado extends Funcionario {
+    private final double valorVendas;
+    private final double percentualComissao;
+
+    public FuncionarioComissionado(String nome, double valorVendas,
+            double percentualComissao) {
+        super(nome);
+        this.valorVendas = valorVendas;
+        this.percentualComissao = percentualComissao;
+    }
+
+    @Override
+    public double calcularRemuneracao() {
+        return valorVendas * percentualComissao;
     }
 }
 

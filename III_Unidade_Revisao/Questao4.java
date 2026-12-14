@@ -18,9 +18,11 @@ public class Questao4 {
         String nome = IO.readln("Digite o nome do produto: ");
         String quantidadeTexto = IO.readln("Digite a quantidade: ");
         String precoTexto = IO.readln("Digite o preco: ");
+        String descontoTexto = IO.readln("Digite o desconto ou deixe vazio: ");
 
         Produto produto = new Produto(nome);
         produto.definirValores(quantidadeTexto, precoTexto);
+        produto.definirDesconto(descontoTexto);
 
         IO.print("Produto: " + produto.getNome());
         IO.print("\nQuantidade: " + produto.getQuantidade());
@@ -38,6 +40,7 @@ class Produto {
     private String nome;
     private Integer quantidade;
     private Double preco;
+    private Double desconto;
 
     public Produto(String nome) {
         this.nome = nome;
@@ -55,7 +58,17 @@ class Produto {
     }
 
     public double calcularValorEstoque() {
-        return quantidade * preco; // Autounboxing: Integer e Double para tipos primitivos.
+        double valor = quantidade * preco; // Autounboxing: Integer e Double para primitivos.
+        double percentualDesconto = desconto == null ? 0.0 : desconto;
+        return valor - (valor * percentualDesconto / 100);
+    }
+
+    public void definirDesconto(String descontoTexto) {
+        if (descontoTexto == null || descontoTexto.trim().isEmpty()) {
+            desconto = null;
+            return;
+        }
+        desconto = Double.parseDouble(descontoTexto);
     }
 
     public String getNome() {

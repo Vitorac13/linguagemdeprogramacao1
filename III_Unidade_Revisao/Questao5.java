@@ -22,8 +22,17 @@ public class Questao5 {
         double valorCompra = Double.parseDouble(IO.readln("Valor da compra: "));
         String tipoCliente = IO.readln("Tipo de cliente (VIP, estudante ou comum): ");
 
+        if (!validarValorCompra(valorCompra)) {
+            IO.print("Valor da compra invalido. O valor nao pode ser negativo.");
+            return;
+        }
+
         double valorFinal = calcularValorFinal(valorCompra, tipoCliente);
         apresentarResumo(nomeCliente, valorCompra, valorFinal);
+    }
+
+    private static boolean validarValorCompra(double valorCompra) {
+        return valorCompra >= 0;
     }
 
     private static double calcularValorFinal(double valorCompra, String tipoCliente) {

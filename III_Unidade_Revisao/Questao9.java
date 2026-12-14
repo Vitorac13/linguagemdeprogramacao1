@@ -23,7 +23,8 @@ import java.util.ArrayList;
 
 public class Questao9 {
     public static void main(String[] args) {
-        Biblioteca biblioteca = new Biblioteca();
+        Biblioteca biblioteca = new Biblioteca(new SemMulta());
+        biblioteca.alterarRegraMulta(new MultaPorAtraso(2.0));
         Livro livro = new Livro("O Hobbit");
         Usuario usuario = new Usuario("Maria");
 
@@ -31,6 +32,7 @@ public class Questao9 {
         Emprestimo emprestimo = biblioteca.registrarEmprestimo(usuario, livro);
 
         IO.print("Situacao durante o emprestimo: " + biblioteca.consultarSituacao(livro));
+        IO.print("\nMulta por 3 dias de atraso: " + biblioteca.calcularMulta(3));
         biblioteca.registrarDevolucao(emprestimo);
         IO.print("\nSituacao apos a devolucao: " + biblioteca.consultarSituacao(livro));
     }
@@ -81,6 +83,19 @@ class SemMulta implements RegraMulta {
     @Override
     public double calcularMulta(int diasAtraso) {
         return 0.0;
+    }
+}
+
+class MultaPorAtraso implements RegraMulta {
+    private final double valorPorDia;
+
+    public MultaPorAtraso(double valorPorDia) {
+        this.valorPorDia = valorPorDia;
+    }
+
+    @Override
+    public double calcularMulta(int diasAtraso) {
+        return diasAtraso * valorPorDia;
     }
 }
 
@@ -143,7 +158,11 @@ class Emprestimo {
 
 class Biblioteca {
     private final ArrayList<Livro> livros = new ArrayList<>();
-    private final RegraMulta regraMulta = new SemMulta();
+    private RegraMulta regraMulta;
+
+    public Biblioteca(RegraMulta regraMulta) {
+        this.regraMulta = regraMulta;
+    }
 
     public void cadastrarLivro(Livro livro) {
         livros.add(livro);
@@ -157,6 +176,14 @@ class Biblioteca {
 
     public void registrarDevolucao(Emprestimo emprestimo) {
         emprestimo.devolver();
+    }
+
+    public void alterarRegraMulta(RegraMulta novaRegra) {
+        regraMulta = novaRegra;
+    }
+
+    public double calcularMulta(int diasAtraso) {
+        return regraMulta.calcularMulta(diasAtraso);
     }
 
     public String consultarSituacao(Livro livro) {

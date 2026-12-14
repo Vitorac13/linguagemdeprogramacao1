@@ -20,6 +20,7 @@ public class Questao7 {
         processador.processar(new PagamentoCartao(), valor);
         processador.processar(new PagamentoPix(), valor);
         processador.processar(new PagamentoBoleto(), valor);
+        processador.processar(new PagamentoCarteiraDigital(), valor);
     }
 }
 
@@ -45,6 +46,14 @@ class PagamentoBoleto implements FormaPagamento {
     @Override
     public void processarPagamento(double valor) {
         IO.print("Pagamento de " + valor + " processado no boleto.\n");
+    }
+}
+
+// Nova forma adicionada sem alterar a classe ProcessadorPagamento.
+class PagamentoCarteiraDigital implements FormaPagamento {
+    @Override
+    public void processarPagamento(double valor) {
+        IO.print("Pagamento de " + valor + " processado na carteira digital.\n");
     }
 }
 
